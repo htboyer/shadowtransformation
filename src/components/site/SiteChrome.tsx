@@ -168,7 +168,7 @@ export const SiteNav = ({ home = false }: { home?: boolean }) => {
           <a
             href={MAILTO}
             onClick={() => trackEvent(ANALYTICS_EVENTS.CTA_HEADER)}
-            className="ml-1 whitespace-nowrap rounded-full border border-ice-blue/40 px-3 py-2 text-[10px] font-medium tracking-[0.12em] text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue"
+            className="ml-1 whitespace-nowrap rounded-full border border-ice-blue/40 px-3 py-2 text-[12px] font-medium tracking-[0.12em] text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue"
           >
             ÉCHANGE CONFIDENTIEL
           </a>
@@ -189,7 +189,7 @@ export const SiteNav = ({ home = false }: { home?: boolean }) => {
       </div>
 
       {menuOpen && (
-        <nav id="navigation-compacte" aria-label="Navigation principale compacte" className="border-t border-hairline/50 bg-background/95 px-6 py-4 xl:hidden">
+        <nav id="navigation-compacte" aria-label="Navigation principale compacte" className="max-h-[calc(100dvh-88px)] overflow-y-auto overscroll-contain border-t border-hairline/50 bg-background/95 px-6 py-4 lg:max-h-[calc(100dvh-104px)] xl:hidden">
           <div className="mx-auto grid max-w-6xl gap-1 sm:grid-cols-2 lg:px-4">
             {NAV.map((item) => (
               <a key={item.anchor} href={a(item.anchor)} onClick={closeMenu} className={compactLinkClass}>{item.label}</a>
