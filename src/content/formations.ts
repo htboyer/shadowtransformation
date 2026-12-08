@@ -1,6 +1,8 @@
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const FORMATIONS_PATH = "/formations/";
+export const COROLLES_ANCHOR = "dynamiques-equipe-corolles";
+export const COROLLES_APPROACH_URL = "https://leadtobloom.com/nos-services/";
 
 export type FormationTopic = {
   id: string;
@@ -8,6 +10,10 @@ export type FormationTopic = {
   description: string;
   practice?: string;
   icon?: "diagnostic" | "team" | "ai";
+  internalLink?: {
+    label: string;
+    href: string;
+  };
 };
 
 export const PRIMARY_FORMATION_TOPICS: readonly FormationTopic[] = [
@@ -21,11 +27,16 @@ export const PRIMARY_FORMATION_TOPICS: readonly FormationTopic[] = [
   },
   {
     id: "dynamiques-equipe",
-    title: "Faire progresser les dynamiques d’équipe",
+    title: "Faire progresser les dynamiques d’équipe avec COROLLES®",
     description:
-      "Comprendre ce qui soutient ou freine la coopération, mettre les tensions au travail et clarifier les règles du collectif. Relier les motivations, les relations et les façons de travailler.",
-    practice: "Une cartographie des coopérations et des engagements d’équipe à expérimenter.",
+      "Des modules de formation conjoints avec LeadToBloom pour comprendre les modes de fonctionnement de votre collectif, mettre les écarts de perception en discussion et faire évoluer vos pratiques de coopération. L’approche COROLLES® apporte une lecture de l’équipe reliée aux enjeux de transformation de votre organisation.",
+    practice:
+      "Une lecture partagée des dynamiques de l’équipe et des engagements concrets à expérimenter ensemble.",
     icon: "team",
+    internalLink: {
+      label: "Découvrir les modules conjoints",
+      href: `#${COROLLES_ANCHOR}`,
+    },
   },
   {
     id: "strategie-ia",
@@ -33,6 +44,55 @@ export const PRIMARY_FORMATION_TOPICS: readonly FormationTopic[] = [
     description:
       "Choisir des usages qui répondent à de vrais besoins, examiner leurs effets sur le travail et définir les conditions d’une adoption maîtrisée : données, responsabilités, vérification humaine et compétences.",
     practice: "Des cas d’usage priorisés et une feuille de route d’expérimentation.",
+    icon: "ai",
+  },
+] as const;
+
+export const COROLLES_JOINT_TRAINING = {
+  eyebrow: "Shadow Transformation × LeadToBloom",
+  title: "Des formations conjointes pour mieux coopérer et agir ensemble",
+  description:
+    "Nous associons la lecture organisationnelle de Shadow Transformation à l’approche COROLLES® de LeadToBloom pour travailler sur les situations que vivent vos équipes : priorités difficiles à partager, rôles à clarifier, tensions récurrentes ou coopération entre services. Les modules se construisent avec vous, à partir de votre contexte et des apprentissages recherchés.",
+  dimensions:
+    "L’approche COROLLES® relie quatre dimensions — Cap, Collectif, Clients et Cadre — pour éclairer le fonctionnement de l’équipe et ses relations avec son environnement.",
+  examplesLabel: "Exemples de modules à construire ensemble",
+  examples: [
+    {
+      title: "Lire les dynamiques de son équipe",
+      description:
+        "Croiser les perceptions, identifier les appuis et les tensions, construire une compréhension partagée du fonctionnement collectif.",
+    },
+    {
+      title: "Clarifier le cap et les règles de coopération",
+      description:
+        "Mettre en discussion les priorités, les rôles, les décisions et les interfaces entre services à partir de situations concrètes.",
+    },
+    {
+      title: "Faire évoluer les pratiques collectives dans la durée",
+      description:
+        "Choisir des expérimentations, poser des engagements réalistes, organiser le retour d’expérience et ajuster ensemble les modes de travail.",
+    },
+  ],
+  format: "Un module ciblé ou un parcours progressif, selon les besoins de votre collectif.",
+  ctaLabel: "Construire une formation d’équipe",
+  mailTopic: "Dynamiques d’équipe — COROLLES® avec LeadToBloom",
+  externalLinkLabel: "Découvrir l’approche COROLLES® chez LeadToBloom",
+} as const;
+
+export const HOME_FORMATION_HIGHLIGHTS = [
+  {
+    title: "Piloter un diagnostic",
+    description: "Cadrer la démarche et croiser les points de vue.",
+    icon: "diagnostic",
+  },
+  {
+    title: "Faire progresser le collectif",
+    description: "Travailler les dynamiques d’équipe avec l’approche COROLLES® de LeadToBloom.",
+    icon: "team",
+  },
+  {
+    title: "Intégrer l’IA avec méthode",
+    description: "Choisir les usages et préparer leur adoption.",
     icon: "ai",
   },
 ] as const;

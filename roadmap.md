@@ -18,3 +18,4 @@
 - [x] Mettre en avant l’analyse sur le serveur interne et le mode d’emploi local sur la fiche BidCrossCheck, avec lien discret vers la clause confidentialité des CGV, sans publication.
 - [x] Rapprocher gains et performances BidCrossCheck, contrôler desktop/mobile sans publication.
 - [x] Créer la page publique Formations, ses accès et son pré-rendu, puis contrôler navigation, courriels et affichage.
+- [ ] Ajouter les modules conjoints COROLLES® de LeadToBloom et une rubrique Formations sur l’accueil, puis vérifier et synchroniser pour publication.

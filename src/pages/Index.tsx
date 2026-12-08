@@ -36,6 +36,7 @@ import RegardsSection from "@/components/RegardsSection";
 import { PageBackdrop, SiteFooter, SiteNav } from "@/components/site/SiteChrome";
 import { Link } from "react-router-dom";
 import FounderSection from "@/components/FounderSection";
+import FormationsSection from "@/components/FormationsSection";
 import ModuleOneShowcase from "@/components/ModuleOneShowcase";
 import PresentationSection from "@/components/PresentationSection";
 import { Button } from "@/components/ui/button";
@@ -59,6 +60,7 @@ const Index = () => {
           <ModuleOneShowcase />
           <ModuleTwoVideo />
           <AccompagnementSection />
+          <FormationsSection />
           <DeliverablesSection />
           <RegardsSection />
           <FounderSection />
@@ -529,11 +531,6 @@ const AccompagnementSection = () => (
             <li>
               <Link to="/accompagnement-reorganisation/" className="inline-flex items-center gap-2 text-ice-blue underline underline-offset-4 transition-colors hover:text-glacier">
                 Accompagner une réorganisation <span aria-hidden>→</span>
-              </Link>
-            </li>
-            <li>
-              <Link to="/formations/" className="inline-flex items-center gap-2 text-ice-blue underline underline-offset-4 transition-colors hover:text-glacier">
-                Découvrir nos formations <span aria-hidden>→</span>
               </Link>
             </li>
           </ul>

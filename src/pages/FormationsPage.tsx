@@ -1,9 +1,12 @@
-import { ArrowRight, Network, ScanSearch, Users, type LucideIcon } from "lucide-react";
+import { ArrowRight, ExternalLink, Network, ScanSearch, Users, type LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Breadcrumb, SiteShell } from "@/components/site/ContentLayout";
 import { Button } from "@/components/ui/button";
 import {
   COMPLEMENTARY_FORMATION_TOPICS,
+  COROLLES_ANCHOR,
+  COROLLES_APPROACH_URL,
+  COROLLES_JOINT_TRAINING,
   PEDAGOGICAL_STEPS,
   PRIMARY_FORMATION_TOPICS,
   formationMailto,
@@ -70,17 +73,77 @@ const FormationsPage = () => (
                   <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ice-blue">Mise en pratique possible</p>
                   <p className="mt-2 text-sm leading-[1.7] text-muted-foreground">{topic.practice}</p>
                 </div>
-                <a
-                  href={formationMailto(topic.title)}
-                  aria-label={`Échanger sur le sujet « ${topic.title} »`}
-                  className={`${textLinkClass} mt-auto inline-flex items-center gap-2 self-start pt-7`}
-                >
-                  Échanger sur ce sujet <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
+                <div className="mt-auto flex flex-col items-start gap-3 pt-7">
+                  <a
+                    href={formationMailto(topic.title)}
+                    aria-label={`Échanger sur le sujet « ${topic.title} »`}
+                    className={`${textLinkClass} inline-flex items-center gap-2`}
+                  >
+                    Échanger sur ce sujet <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                  {topic.internalLink && (
+                    <a href={topic.internalLink.href} className={`${textLinkClass} inline-flex items-center gap-2`}>
+                      {topic.internalLink.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               </article>
             );
           })}
         </div>
+
+        <section
+          id={COROLLES_ANCHOR}
+          aria-labelledby="dynamiques-equipe-corolles-title"
+          className="mt-14 scroll-mt-28 rounded-lg border border-ice-blue/25 bg-petrol/10 p-7 sm:p-10 lg:p-12"
+        >
+          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-7">
+              <p className="eyebrow">{COROLLES_JOINT_TRAINING.eyebrow}</p>
+              <h2 id="dynamiques-equipe-corolles-title" className="mt-6 font-display text-2xl font-light leading-tight text-glacier lg:text-[34px]">
+                {COROLLES_JOINT_TRAINING.title}
+              </h2>
+              <p className="mt-6 text-base leading-[1.75] text-muted-foreground">
+                {COROLLES_JOINT_TRAINING.description}
+              </p>
+            </div>
+            <p className="border-l border-ice-blue/35 pl-5 text-sm leading-[1.8] text-glacier/90 lg:col-span-5 lg:self-center">
+              {COROLLES_JOINT_TRAINING.dimensions}
+            </p>
+          </div>
+
+          <div className="mt-10 border-t border-ice-blue/20 pt-8">
+            <h3 className="font-display text-lg font-light text-glacier">{COROLLES_JOINT_TRAINING.examplesLabel}</h3>
+            <ol className="mt-7 grid gap-7 md:grid-cols-3 md:gap-8">
+              {COROLLES_JOINT_TRAINING.examples.map((example, index) => (
+                <li key={example.title} className="border-t border-hairline/70 pt-5">
+                  <span className="step-number text-xs" aria-hidden="true">0{index + 1}</span>
+                  <h4 className="mt-3 font-display text-base font-light leading-snug text-glacier">{example.title}</h4>
+                  <p className="mt-3 text-sm leading-[1.75] text-muted-foreground">{example.description}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-7 text-sm leading-[1.75] text-glacier/85">{COROLLES_JOINT_TRAINING.format}</p>
+          </div>
+
+          <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button asChild className="h-auto min-h-11 whitespace-normal px-6 py-3 text-left">
+              <a href={formationMailto(COROLLES_JOINT_TRAINING.mailTopic)}>
+                {COROLLES_JOINT_TRAINING.ctaLabel} <ArrowRight aria-hidden="true" />
+              </a>
+            </Button>
+            <a
+              href={COROLLES_APPROACH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${textLinkClass} inline-flex items-center gap-2`}
+            >
+              {COROLLES_JOINT_TRAINING.externalLinkLabel}
+              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span className="sr-only"> (nouvel onglet)</span>
+            </a>
+          </div>
+        </section>
 
         <div className="mt-20 max-w-[76ch]">
           <h2 className="font-display text-2xl font-light leading-tight text-glacier lg:text-[30px]">
