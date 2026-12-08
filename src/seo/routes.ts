@@ -2,6 +2,7 @@ import { ARTICLES } from "@/content/articles";
 import { SERVICES } from "@/content/services";
 import { BIDCROSSCHECK_PATH, TOOLS_PATH } from "@/content/tools";
 import { BIDCROSSCHECK_CGV_PATH } from "@/content/bidcrosscheck-terms";
+import { FORMATIONS_PATH } from "@/content/formations";
 import type { ContentPage } from "@/content/types";
 import {
   AUTHOR_NAME,
@@ -112,6 +113,13 @@ export const PAGES: SeoMeta[] = [
     description: "Relecture des TDR, de la méthodologie, du planning, des CV et de l’offre financière sur le serveur du BE. Validation humaine, essai et crédits sur demande.",
     ogType: "website",
     jsonLd: [breadcrumb([{ name: "Nos outils", path: TOOLS_PATH }, { name: "BidCrossCheck", path: BIDCROSSCHECK_PATH }])],
+  },
+  {
+    path: FORMATIONS_PATH,
+    title: "Formations en transformation organisationnelle | Shadow Transformation",
+    description: "Formations sur mesure en diagnostic organisationnel, dynamiques d’équipe et stratégie d’intégration de l’IA. Échangez avec Shadow Transformation : contact@shadowtransformation.fr.",
+    ogType: "website",
+    jsonLd: [breadcrumb([{ name: "Formations", path: FORMATIONS_PATH }])],
   },
   {
     path: REGARDS_PATH,

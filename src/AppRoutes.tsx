@@ -13,8 +13,10 @@ import ServicePage from "./pages/ServicePage";
 import ToolsPage from "./pages/ToolsPage";
 import BidCrossCheckPage from "./pages/BidCrossCheckPage";
 import BidCrossCheckTermsPage from "./pages/BidCrossCheckTermsPage";
+import FormationsPage from "./pages/FormationsPage";
 import { BIDCROSSCHECK_CGV_PATH } from "@/content/bidcrosscheck-terms";
 import { BIDCROSSCHECK_PATH, TOOLS_PATH } from "@/content/tools";
+import { FORMATIONS_PATH } from "@/content/formations";
 
 /** Arbre partagé par le rendu navigateur (BrowserRouter) et le pré-rendu (StaticRouter). */
 const AppRoutes = () => (
@@ -31,6 +33,7 @@ const AppRoutes = () => (
       <Route path={TOOLS_PATH} element={<ToolsPage />} />
       <Route path={BIDCROSSCHECK_PATH} element={<BidCrossCheckPage />} />
       <Route path={BIDCROSSCHECK_CGV_PATH} element={<BidCrossCheckTermsPage />} />
+      <Route path={FORMATIONS_PATH} element={<FormationsPage />} />
       {ARTICLES.map((a) => (
         <Route key={a.path} path={a.path} element={<ArticlePage article={a} />} />
       ))}

@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import logo from "@/assets/logo-mark.png";
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics";
 import { CONTACT_EMAIL, LINKEDIN_COMPANY, LINKEDIN_HUGUES, MAILTO } from "@/lib/site";
@@ -109,72 +111,107 @@ const NAV = [
 ];
 
 export const SiteNav = ({ home = false }: { home?: boolean }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const location = useLocation();
   const a = (id: string) => (home ? `#${id}` : `/#${id}`);
-  const linkClass = "text-sm font-medium tracking-wide text-muted-foreground transition-colors hover:text-glacier";
+  const linkClass = "rounded-sm text-[13px] font-medium tracking-wide text-muted-foreground transition-colors hover:text-glacier focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+  const compactLinkClass = `${linkClass} block px-3 py-3 text-sm`;
+  const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => closeMenu(), [location.pathname]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
-  <header className="sticky top-0 z-40 border-b border-hairline/50 bg-background/75 backdrop-blur-xl">
-    <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-10 lg:py-6">
-      <a
-        href={home ? "#top" : "/"}
-        className="group flex shrink-0 items-center gap-4"
-        aria-label="Shadow Transformation — Accueil"
-      >
-        <img
-          src={logo}
-          alt="Shadow Transformation"
-          width={56}
-          height={56}
-          className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_hsl(202_56%_59%/0.35)] transition-opacity group-hover:opacity-95 lg:h-14 lg:w-14"
-        />
-        <span className="hidden leading-none sm:flex sm:flex-col lg:hidden xl:flex">
-          <span className="font-display text-lg font-semibold tracking-tight text-glacier lg:text-xl">
-            Shadow
+    <header className="sticky top-0 z-40 border-b border-hairline/50 bg-background/75 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 lg:px-10 lg:py-6">
+        <a
+          href={home ? "#top" : "/"}
+          onClick={closeMenu}
+          className="group flex shrink-0 items-center gap-4 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue"
+          aria-label="Shadow Transformation — Accueil"
+        >
+          <img
+            src={logo}
+            alt="Shadow Transformation"
+            width={56}
+            height={56}
+            className="h-12 w-12 object-contain drop-shadow-[0_2px_12px_hsl(202_56%_59%/0.35)] transition-opacity group-hover:opacity-95 lg:h-14 lg:w-14"
+          />
+          <span className="hidden leading-none sm:flex sm:flex-col lg:hidden xl:flex">
+            <span className="font-display text-lg font-semibold tracking-tight text-glacier lg:text-xl">Shadow</span>
+            <span className="mt-1.5 font-display text-[12px] font-medium uppercase tracking-[0.28em] text-ice-blue lg:text-[13px]">
+              Transformation
+            </span>
           </span>
-          <span className="mt-1.5 font-display text-[12px] font-medium uppercase tracking-[0.28em] text-ice-blue lg:text-[13px]">
-            Transformation
-          </span>
-        </span>
-      </a>
-      <nav aria-label="Navigation principale" className="hidden items-center gap-3 lg:flex xl:gap-4">
-        {NAV.map((item) => (
-          <a key={item.anchor} href={a(item.anchor)} className={linkClass}>
-            {item.label}
+        </a>
+
+        <nav aria-label="Navigation principale" className="hidden items-center gap-2 xl:flex">
+          {NAV.map((item) => (
+            <a key={item.anchor} href={a(item.anchor)} className={linkClass}>{item.label}</a>
+          ))}
+          <Link to="/formations/" className={linkClass}>Formations</Link>
+          <Link to="/regards/" className={linkClass}>Regards</Link>
+          <Link to="/outils/" className={`${linkClass} whitespace-nowrap`}>Nos outils</Link>
+          <a href={a("contact")} className={linkClass}>Contact</a>
+          <a
+            href={MAILTO}
+            onClick={() => trackEvent(ANALYTICS_EVENTS.CTA_HEADER)}
+            className="ml-1 whitespace-nowrap rounded-full border border-ice-blue/40 px-3 py-2 text-[10px] font-medium tracking-[0.12em] text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue"
+          >
+            ÉCHANGE CONFIDENTIEL
           </a>
-        ))}
-        <Link to="/regards/" className={linkClass}>
-          Regards
-        </Link>
-        <Link to="/outils/" className={`${linkClass} whitespace-nowrap`}>
-          Nos outils
-        </Link>
-        <a href={a("contact")} className={linkClass}>
-          Contact
-        </a>
-        <a
-          href={MAILTO}
-          onClick={() => trackEvent(ANALYTICS_EVENTS.CTA_HEADER)}
-          className="whitespace-nowrap rounded-full border border-ice-blue/40 px-4 py-2 text-xs font-medium tracking-[0.14em] text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10"
+        </nav>
+
+        <button
+          ref={menuButtonRef}
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="navigation-compacte"
+          aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ice-blue/40 px-4 py-2 text-sm font-medium text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice-blue focus-visible:ring-offset-2 focus-visible:ring-offset-background xl:hidden"
         >
-          ÉCHANGE CONFIDENTIEL
-        </a>
-      </nav>
-      <div className="flex items-center gap-3 lg:hidden">
-        <Link to="/regards/" className="text-[12px] font-medium tracking-wide text-muted-foreground transition-colors hover:text-glacier">
-          Regards
-        </Link>
-        <Link to="/outils/" className="whitespace-nowrap text-[12px] font-medium tracking-wide text-muted-foreground transition-colors hover:text-glacier">
-          Nos outils
-        </Link>
-        <a
-          href={MAILTO}
-          onClick={() => trackEvent(ANALYTICS_EVENTS.CTA_HEADER)}
-          className="rounded-full border border-ice-blue/40 px-3 py-1.5 text-[11px] font-medium tracking-[0.12em] text-glacier transition-colors hover:border-ice-blue hover:bg-ice-blue/10"
-        >
-          CONTACT
-        </a>
+          {menuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
+          Menu
+        </button>
       </div>
-    </div>
-  </header>
+
+      {menuOpen && (
+        <nav id="navigation-compacte" aria-label="Navigation principale compacte" className="border-t border-hairline/50 bg-background/95 px-6 py-4 xl:hidden">
+          <div className="mx-auto grid max-w-6xl gap-1 sm:grid-cols-2 lg:px-4">
+            {NAV.map((item) => (
+              <a key={item.anchor} href={a(item.anchor)} onClick={closeMenu} className={compactLinkClass}>{item.label}</a>
+            ))}
+            <Link to="/formations/" onClick={closeMenu} className={compactLinkClass}>Formations</Link>
+            <Link to="/regards/" onClick={closeMenu} className={compactLinkClass}>Regards</Link>
+            <Link to="/outils/" onClick={closeMenu} className={compactLinkClass}>Nos outils</Link>
+            <a href={a("contact")} onClick={closeMenu} className={compactLinkClass}>Contact</a>
+            <a
+              href={MAILTO}
+              onClick={() => {
+                trackEvent(ANALYTICS_EVENTS.CTA_HEADER);
+                closeMenu();
+              }}
+              className={`${compactLinkClass} text-ice-blue`}
+            >
+              Échange confidentiel
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
 };
 
@@ -195,6 +232,7 @@ export const SiteFooter = ({ home = false }: { home?: boolean }) => (
         </span>
       </a>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-2 tracking-wide">
+        <Link to="/formations/" className="transition-colors hover:text-glacier">Formations</Link>
         <a
           href={MAILTO}
           onClick={() => trackEvent(ANALYTICS_EVENTS.EMAIL_CLICK)}
