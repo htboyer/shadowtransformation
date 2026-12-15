@@ -31,6 +31,17 @@ describe("métadonnées SEO", () => {
     expect(missing).not.toContain("canonical");
   });
 
+  it("met à jour les métadonnées publiques de Resonance et BidCrossCheck sans reprise commerciale", () => {
+    const toolsHead = renderHead(metaForPath("/outils/"));
+    expect(toolsHead).toContain("Resonance");
+    expect(toolsHead).not.toContain("Résonance");
+    expect(toolsHead).not.toContain("seule offre ouverte");
+
+    const bidcrosscheckHead = renderHead(metaForPath("/outils/bidcrosscheck/"));
+    expect(bidcrosscheckHead).toContain("en préparation");
+    expect(bidcrosscheckHead).not.toMatch(/essai et crédits|prix sur demande|99 %|250 €/i);
+  });
+
   it("BlogPosting fidèle pour les 3 articles", () => {
     ARTICLES.forEach((a) => {
       const ld = metaForPath(a.path).jsonLd[0] as Record<string, unknown>;

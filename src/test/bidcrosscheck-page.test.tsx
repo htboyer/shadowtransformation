@@ -1,72 +1,66 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import type { ReactNode } from "react";
+import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it } from "vitest";
 import BidCrossCheckPage from "@/pages/BidCrossCheckPage";
-import { BIDCROSSCHECK_CGV_PATH, BIDCROSSCHECK_TERMS_CONFIDENTIALITY_ANCHOR } from "@/content/bidcrosscheck-terms";
+import ToolsPage from "@/pages/ToolsPage";
+import { BIDCROSSCHECK_PATH } from "@/content/tools";
 
-const renderPage = () =>
-  render(
-    <MemoryRouter>
-      <BidCrossCheckPage />
-    </MemoryRouter>,
-  );
+const renderPage = (page: ReactNode) => render(<MemoryRouter>{page}</MemoryRouter>);
 
-describe("fiche produit BidCrossCheck", () => {
-  it("annonce l’analyse sur le serveur interne dès l’introduction", () => {
-    renderPage();
+describe("fiche publique BidCrossCheck", () => {
+  it("annonce la préparation de l’outil et la fermeture des essais et commandes", () => {
+    renderPage(<BidCrossCheckPage />);
+    expect(screen.getByText("En préparation")).toBeInTheDocument();
+    expect(screen.getByText("Un outil de relecture des dossiers d’appel d’offres. Les essais et commandes ne sont pas ouverts.")).toBeInTheDocument();
+    expect(screen.queryByText("Offre ouverte")).not.toBeInTheDocument();
+  });
+
+  it("conserve l’analyse sur le serveur interne et la validation finale humaine", () => {
+    renderPage(<BidCrossCheckPage />);
     expect(screen.getByText("Vos dossiers sont analysés sur votre serveur interne.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Une validation finale humaine" })).toBeInTheDocument();
   });
 
-  it("place l’explication DSI et son lien sous le titre de la section L’analyse chez vous", () => {
-    const { container } = renderPage();
-    const title = screen.getByRole("heading", { name: "L’analyse chez vous. La décision vous appartient." });
-    const section = title.closest("section");
-    const explanations = screen.getAllByText(/Votre DSI installe BidCrossCheck sur le serveur du bureau d’études/);
-    const explanation = explanations[0];
-    const confidentialityLink = screen.getByRole("link", { name: /Confidentialité et sécurité des données/ });
-    const download = container.querySelector('a[download="BidCrossCheck_0.39_Client.zip"]');
+  it("ne présente ni téléchargement, ni lien commercial ou CGV, ni estimation chiffrée", () => {
+    const { container } = renderPage(<BidCrossCheckPage />);
+    const article = container.querySelector("article");
+    expect(article).not.toBeNull();
+    expect(article!.querySelector("a[download]")).toBeNull();
+    expect(article!.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(article!.querySelector('a[href*="/cgv"]')).toBeNull();
+    expect(article!.querySelector('a[href$=".pdf"]')).toBeNull();
+    expect(screen.queryByText(/Performances attendues/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Essai gratuit/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Choisir une formule/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/250 €|99 %|90 %/)).not.toBeInTheDocument();
+  });
+});
 
-    expect(section).not.toBeNull();
-    expect(explanations).toHaveLength(1);
-    expect(section).toContainElement(explanation);
-    expect(section).toContainElement(confidentialityLink);
-    expect(title.compareDocumentPosition(explanation) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(download).not.toBeNull();
+describe("catalogue public Nos outils", () => {
+  it("place Resonance en premier avec son accès, son prix et sa destination exacts", () => {
+    renderPage(<ToolsPage />);
+    const resonance = screen.getByRole("heading", { name: "Resonance" });
+    const bidcrosscheck = screen.getByRole("heading", { name: "BidCrossCheck" });
+    expect(resonance.compareDocumentPosition(bidcrosscheck) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText("Dix-huit questions pour comprendre ce qui nourrit ton élan professionnel et choisir une première action concrète. Accès 30 jours · 39 € TTC en un paiement.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Découvrir Resonance" })).toHaveAttribute("href", "https://app-resonance.shadowtransformation.fr/achat");
   });
 
-  it("relie discrètement la clause confidentialité et sécurité des CGV", () => {
-    renderPage();
-    const link = screen.getByRole("link", { name: /Confidentialité et sécurité des données/ });
-    expect(link).toHaveAttribute("href", `${BIDCROSSCHECK_CGV_PATH}#${BIDCROSSCHECK_TERMS_CONFIDENTIALITY_ANCHOR}`);
+  it("présente BidCrossCheck en préparation avec son lien informatif", () => {
+    renderPage(<ToolsPage />);
+    expect(screen.getByText("En préparation")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Découvrir BidCrossCheck" })).toHaveAttribute("href", BIDCROSSCHECK_PATH);
+    expect(screen.queryByText(/seule offre ouverte/i)).not.toBeInTheDocument();
   });
 
-  it("nomme la valeur du temps libéré sans répéter le coût employeur, qui reste dans la note", () => {
-    renderPage();
-    expect(screen.getByText("Valeur du temps de direction libéré par offre")).toBeInTheDocument();
-    expect(screen.queryByText(/au coût employeur/)).not.toBeInTheDocument();
-    expect(screen.getByText(/coût employeur annuel moyen estimé à 133 000 €/)).toBeInTheDocument();
-  });
-
-  it("affiche les deux notes italiques un cran sous la taille du texte courant", () => {
-    const { container } = renderPage();
-    for (const id of ["gains-note", "performance-note"]) {
-      const note = container.querySelector(`#${id}`);
-      expect(note).not.toBeNull();
-      expect(note!.className).toContain("text-[11px]");
-      expect(note!.className).not.toContain("text-xs");
-      expect(note!.className).toContain("italic");
-    }
-  });
-
-  it("affiche le barème B2B HT, l’essai gratuit, la relance incluse et associe la sélection à la demande par courriel", () => {
-    renderPage();
-    expect(screen.queryByText(/prix sur demande/i)).not.toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Essai gratuit · 1 crédit" })).toBeInTheDocument();
-    expect(screen.getByText(/Un crédit ouvre la revue d’un dossier ; une relance est incluse pour le même dossier et le même DAO inchangé/)).toBeInTheDocument();
-    expect(screen.getAllByText("Droit aux mises à jour inclus")).toHaveLength(3);
-
-    fireEvent.click(screen.getByRole("button", { name: /25 crédits/ }));
-    const orderLink = screen.getByRole("link", { name: /Demander la commande · 25 crédits \(1 800 € HT\)/ });
-    expect(orderLink.getAttribute("href")).toContain(encodeURIComponent("1 800 € HT"));
+  it("conserve les trois autres cartes sans doublon Resonance", () => {
+    renderPage(<ToolsPage />);
+    expect(screen.getAllByRole("heading", { level: 3 }).map((heading) => heading.textContent)).toEqual([
+      "M1 Diagnostic",
+      "M2 Lecture organisationnelle et élan vital",
+      "Livrets IA et moi",
+    ]);
+    expect(screen.getAllByRole("heading", { name: "Resonance" })).toHaveLength(1);
   });
 });

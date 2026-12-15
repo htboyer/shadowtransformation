@@ -103,14 +103,14 @@ export const PAGES: SeoMeta[] = [
   {
     path: TOOLS_PATH,
     title: "Outils et publications | Shadow Transformation",
-    description: "Découvrez BidCrossCheck, la gamme M1 et M2, Résonance et les livrets IA et moi. BidCrossCheck est la seule offre ouverte ici, prix sur demande.",
+    description: "Découvrez Resonance, BidCrossCheck en préparation, la gamme M1 et M2 et les livrets IA et moi.",
     ogType: "website",
     jsonLd: [breadcrumb([{ name: "Nos outils", path: TOOLS_PATH }])],
   },
   {
     path: BIDCROSSCHECK_PATH,
     title: "BidCrossCheck — Relecture d’offre | Shadow Transformation",
-    description: "Relecture des TDR, de la méthodologie, du planning, des CV et de l’offre financière sur le serveur du BE. Validation humaine, essai et crédits sur demande.",
+    description: "BidCrossCheck, outil de relecture des dossiers d’appel d’offres en préparation. Analyse sur le serveur interne du bureau d’études et validation finale humaine.",
     ogType: "website",
     jsonLd: [breadcrumb([{ name: "Nos outils", path: TOOLS_PATH }, { name: "BidCrossCheck", path: BIDCROSSCHECK_PATH }])],
   },
